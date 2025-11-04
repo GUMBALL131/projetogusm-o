@@ -1,0 +1,898 @@
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca Online Escolar</title>
+  <style>
+    /* Estilo geral */
+    body {
+      background-image: "https://images.vexels.com/media/users/3/132277/isolated/preview/19e30e6d0cbfd247a0e881d3f406ab26-teia-de-aranha-5.png";
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+      margin: 0;
+      background: linear-gradient(#3f0404, #ffdad1);
+      font-style: italic;
+      font-weight: lighter;
+      border: 30px solid #0f0000;
+
+    }
+
+    header {
+      background-color: #0f0000;
+      color: white;
+      padding: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    nav button {
+      background: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      color: #0f0000;
+      cursor: pointer;
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+      font-size: medium;
+    }
+
+    nav button:hover {
+      background-color: #dceeff;
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    }
+
+    main {
+      padding: 40px;
+      text-align: center;
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+      
+    }
+
+
+
+    #livros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 60px;
+      float: top;
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    }
+
+    .livro {
+      background: white;
+      border-radius: 20px;
+      padding: 15px;
+      width: 250px;
+      box-shadow: 20px 20px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .livro img {
+      width: 100%;
+      border-radius: 5px;
+    }
+
+    .livro button {
+      background-color: #310000;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
+    .livro button:hover {
+      background-color: #310000;
+    }
+
+    footer {
+      background-color: #310000;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+
+    /* Caixa de login */
+    .caixa {
+      background: white;
+      width: 250px;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 0px;
+      box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .caixa input {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .caixa button {
+      width: 100%;
+      background-color: #310000;
+      color: white;
+      border: none;
+      padding: 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .caixa button:hover {
+      background-color: #0e2f54;
+    }
+
+    /* Esconder elementos */
+    .hidden {
+      display: none;
+    }
+
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+
+    /* Search container */
+    .search-container {
+      width: 100%;
+      padding: 0 20px;
+      font-family: Cursive;
+      
+    }
+
+    /* Search form */
+    #searchForm {
+      display: flex;
+      border: 1px solid #dfe1e5;
+      border-radius: 24px;
+      box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+      background-color: white;
+      padding: 10px 15px;
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    }
+
+    /* Input field */
+    #searchInput {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    }
+
+    /* Search button */
+    #searchForm button {
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+    }
+     
+  
+.main {
+  height: 100vh; /* ocupa 100% da altura da tela */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  
+}
+
+.carrossel {
+  width: 100%;
+  height: 70vh;
+  overflow: hidden;
+  position: relative;
+  border-radius: 100px;
+ 
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.6s ease;
+}
+
+.slides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(255, 255, 255, 0.3);
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 10px 15px;
+  border-radius: 10px;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.anterior { left: 10px; }
+.proximo { right: 10px; }
+
+/* FOOTER MODERNO */
+.footer {
+  background: linear-gradient(135deg, #1e3799, #0c2461);
+  color: #fff;
+  padding: 60px 20px 30px;
+  font-family: "Poppins", sans-serif;
+}
+
+.container-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer .coluna {
+  flex: 1 1 250px;
+}
+
+.footer .coluna h3 {
+  margin-bottom: 15px;
+  font-size: 1.2em;
+  border-left: 4px solid #ffda79;
+  padding-left: 10px;
+}
+
+.footer .coluna p {
+  color: #ddd;
+  font-size: 0.95em;
+  line-height: 1.6;
+}
+
+.footer .coluna ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer .coluna ul li {
+  margin-bottom: 8px;
+}
+
+.footer .coluna ul li a {
+  text-decoration: none;
+  color: #ffda79;
+  transition: 0.3s;
+}
+
+.footer .coluna ul li a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.icones {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.icones a img {
+  width: 26px;
+  height: 26px;
+  filter: brightness(0) invert(1);
+  transition: transform 0.3s, filter 0.3s;
+}
+
+.icones a:hover img {
+  transform: scale(1.2);
+  filter: brightness(0) invert(0.8) sepia(1) saturate(3) hue-rotate(40deg);
+}
+
+/* Linha inferior do rodapé */
+.footer-baixo {
+  text-align: center;
+  margin-top: 50px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  font-size: 0.9em;
+  color: #ccc;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .container-footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer .coluna h3 {
+    border-left: none;
+    border-bottom: 2px solid #ffda79;
+    padding-left: 0;
+    padding-bottom: 5px;
+  }
+}
+.vendido {
+  color: red;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;;
+}
+
+/* Seção Sobre */
+.sobre {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 40px;
+  background: #ffeded;
+}
+
+.sobre .texto {
+  flex: 1 1 400px;
+  padding: 20px;
+}
+
+.sobre .texto h2 {
+  color: #310000;
+  margin-bottom: 15px;
+}
+
+.sobre .imagem {
+  flex: 1 1 400px;
+  text-align: center;
+}
+
+.sobre .imagem img {
+  width: 90%;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Valores */
+.valores {
+  background: #ffd4d4;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.valores h2 {
+  color: #310000;
+  margin-bottom: 30px;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  width: 260px;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .sobre {
+    flex-direction: column;
+  }
+
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+.textoo {
+  font-family: Impact, Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  color: white;
+}
+.branco{
+  color: white;
+}
+/* ==== RESET ==== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ==== HEADER ==== */
+header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  background: linear-gradient(135deg, #000000, #764343);
+  box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+header.scrolled {
+  background: #0f0000;
+  padding: 5px 0;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  width: 50px;
+  height: 50px;
+}
+
+.logo h1 {
+  font-size: 2.2rem;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #ffcd3c;
+}
+
+/* ==== NAV ==== */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background-color: #ffcd3c;
+  transition: 0.3s;
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
+}
+
+/* ==== MENU TOGGLE ==== */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.menu-toggle .bar {
+  width: 25px;
+  height: 3px;
+  background: #fff;
+  border-radius: 3px;
+}
+
+
+  </style>
+</head>
+
+<body>
+ 
+  <header id="header">
+    <div class="container">
+      <div class="logo">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/books.png" alt="Logo">
+        <h1>Bibliotecas <span>CoG</span></h1>
+      </div>
+
+      <nav id="nav">
+        <ul class="nav-links">
+           <button id="btnLoginouCadastro" onclick="LoginOuCadastro()">Login ou Cadastro</button>
+           <button id="btnSair" onclick="sair()">Sair</button>
+        </ul>
+      </nav>
+
+      <div class="menu-toggle" id="menu-toggle">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+    </div>
+        <br><div class="body">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Barra de Pesquisa</title>
+        <link rel="stylesheet" href="style.css">
+      </head>
+      <div class="search-container">
+        <form id="searchForm">
+          <input type="text" id="searchInput" placeholder="Pesquise Livros..." />
+          <button type="submit">
+            🔍
+          </button>
+        </form>
+      </div>
+  </header>
+
+  <main>
+    
+      <main>
+  <div class="main">
+   
+<div class="branco"><h1>CONHEÇA OS DESTAQUES DO MÊS</h1>
+<h3>Veja os livros que forma um sucesso de vendas e viraram destaques do mês da loja</h3><br><br></div>
+    <section class="carrossel">
+      <div class="slides">
+        <img src="https://aventurasnahistoria.com.br/wp-content/uploads/amazon/romance_misterio_terror_e_mais_20_livros_para_voce_aproveitar_na_book_friday.jpg" alt="Paisagem 1" />
+        <img src="https://claudia.abril.com.br/wp-content/uploads/2023/10/5-livros-terror-para-halloween.jpg" alt="Praia" />
+        <img src="https://cdn.manualdohomem.com.br/?w=1233&h=772&key=aHR0cHM6Ly9tYW51YWxkb2hvbWVtbW9kZXJuby5jb20uYnI=&u=http%3A%2F%2Fmanualdohomemmoderno.com.br%2Ffiles%2F2019%2F05%2Flivrosk12.png" alt="Montanha" />
+        <img src="https://rollingstone.com.br/wp-content/uploads/2023/11/voce-sabe-quais-sao-os-10-livros-de-horror-com-as-melhores-avaliacoes.jpg" alt="Cidade" />
+      </div>
+
+      <!-- Botões -->
+      <button class="btn anterior">❮</button>
+      <button class="btn proximo">❯</button>
+    </section>
+  </main>
+</div>
+
+<div class="textoo"><h1>CATÁLOGOS DE LIVROS DISPONÍVEIS</h1><br><br><br></div>
+<section id="livros">
+
+  <div class="livro">
+    <img src="https://m.media-amazon.com/images/I/51UEL80iBhL.jpg" alt="Dom Casmurro">
+    <h3>O Paciente</h3>
+    <p>Jasper Dewitt</p><br>
+    <button onclick="reservar('Dom Casmurro')">Reservar</button>
+  </div>
+
+  <div class="livro">
+    <img src="https://m.media-amazon.com/images/I/918FLVL2u2L._UF350,350_QL80_.jpg" alt="O Pequeno Príncipe">
+    <h3>Pânico - O Legado Do Grito</h3>
+    <p>Padraic Maroney</p><br>
+    <button onclick="reservar('O Pequeno Príncipe')">Reservar</button>
+  </div>
+
+  <div class="livro">
+    <img src="https://classic.exame.com/wp-content/uploads/2023/10/81XWkpYnREL._AC_UF10001000_QL80_.jpg" alt="1984">
+    <h3>O Colecionador</h3>
+    <p>John Fowles</p><br>
+    <div class="vendido"><p>Mais Vendido</p></div>
+    <button onclick="reservar('1984')">Reservar</button>
+  </div>
+  <div class="livro">
+    <img src="https://cdl-static.s3-sa-east-1.amazonaws.com/covers/gg/9788535931778/contos-classicos-de-terror.jpg" alt="1984">
+    <h3>Contos Clássicos De Terror</h3>
+    <p>Stephen King</p><br>
+    <button onclick="reservar('1984')">Reservar</button>
+  </div>
+  <div class="livro">
+    <img src="https://rollingstone.com.br/wp-content/uploads/2023/11/91g9dvtfjl_sl1500.jpg" alt="Dom Casmurro">
+    <h3>It: A coisa </h3>
+    <p>Stephen King</p><br><br>
+    <button onclick="reservar('Dom Casmurro')">Reservar</button>
+  </div>
+
+  <div class="livro">
+    <img src="https://m.media-amazon.com/images/I/71NOaXIqP9L._AC_UY218_.jpg" alt="O Pequeno Príncipe">
+    <h3>Sexta-Feira 13: Arquivos De Crystal Lake</h3>
+    <p>David Grove</p>
+    <button onclick="reservar('O Pequeno Príncipe')">Reservar</button>
+  </div>
+
+  <div class="livro">
+    <img src="https://m.media-amazon.com/images/I/5155C4rhfFL._SY445_SX342_ML2_.jpg" alt="1984">
+    <h3>Donnie Darko</h3>
+    <p>Richard Kelly</p><br>
+    <button onclick="reservar('1984')">Reservar</button>
+  </div>
+  <div class="livro">
+    <img src="https://m.media-amazon.com/images/I/51U2I+1cVTL.jpg" alt="1984">
+    <h3>Misery: Louca Obsessão</h3>
+    <p>Stephen King</p>
+    <button onclick="reservar('1984')">Reservar</button>
+  </div>
+  <div class="livro">
+    <img src="https://m.media-amazon.com/images/I/51J85ZedQaL._SY445_SX342_ML2_.jpg" alt="1984">
+    <h3>Tubarão</h3>
+    <p>Peter Benchley</p><br>
+    <button onclick="reservar('1984')">Reservar</button>
+  </div>
+  <div class="livro">
+    <img src="https://image.isu.pub/250317140405-f64a715915503a0d1afbde6454287039/jpg/page_1_social_preview.jpg" alt="1984">
+    <h3>Jogos Mortais</h3>
+    <p>Angela Marsons</p><br>
+    <button onclick="reservar('1984')">Reservar</button>
+  </div>
+  <div class="livro">
+    <img src="https://rollingstone.com.br/wp-content/uploads/labirinto_do_fauno_amazon.jpg" alt="1984">
+    <h3>O Labirinto Do Fauno</h3>
+    <p>Guillermo del Toro</p>
+    <button onclick="reservar('1984')">Reservar</button>
+  </div>
+  <div class="livro">
+    <img src="https://m.media-amazon.com/images/M/MV5BYTgxYmQ0ODQtNGFmZC00NTg5LWJmODItZDZlZjA3MGIxN2JjXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="1984">
+    <h3>O Exorcista</h3>
+    <p>William Peter Blatty</p><br>
+    <button onclick="reservar('1984')">Reservar</button>
+  </div>
+  <div class="livro">
+    <img src="https://m.media-amazon.com/images/I/81Q+pJi4NjL.jpg" alt="1984">
+    <h3>O Iluminado</h3>
+    <p>Stephen King</p><br>
+    <button onclick="reservar('1984')">Reservar</button>
+  </div>
+  <div class="livro">
+    <img src="https://rollingstone.com.br/wp-content/uploads/silencio_da_casa_fria_amazon.jpg" alt="1984">
+    <h3>O Silêncio Da Casa Fria</h3>
+    <p>Laura Purcell</p>
+    <button onclick="reservar('1984')">Reservar</button>
+  </div>
+</section>
+</main>
+
+  </header>
+
+  <br><br><br><br><section class="sobre">
+    <div class="texto">
+      <h2>Quem Somos</h2>
+      <p>
+        Somos uma plataforma voltada para livros de terror e suspense e nos dedicamos a conectar leitores ao conhecimento de forma prática e acessível.
+        Nosso objetivo é modernizar o acesso à leitura, permitindo reservar e gerenciar livros online.
+        
+      </p>
+
+<p>---------------------------------------------</p>
+      <p>
+        Fundada em 2025, a Bibliotecas CoG nasceu de um projeto educacional que uniu tecnologia e educação.
+        Acreditamos que o futuro da aprendizagem está na integração entre inovação e cultura.
+      </p>
+    </div>
+
+    <div class="imagem">
+      <img src="https://images.unsplash.com/photo-1719310469053-8c5c0c6803d3?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8ZXN0YW50ZSUyMGRlJTIwbGl2cm9zfGVufDB8fDB8fHww&fm=jpg" alt="Livros em uma estante">
+    </div>
+  </section>
+
+  <section class="valores">
+    <h2>Nossos Valores</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>📚 Educação</h3>
+        <p>Promovemos o acesso ao conhecimento como ferramenta de transformação.</p>
+      </div>
+      <div class="card">
+        <h3>💡 Inovação</h3>
+        <p>Usamos tecnologia para tornar o aprendizado mais simples e eficiente.</p>
+      </div>
+      <div class="card">
+        <h3>🤝 Comunidade</h3>
+        <p>Unimos pessoas por meio da leitura e do compartilhamento de saberes.</p>
+      </div>
+    </div>
+  </section>
+<footer>
+
+    <div class="coluna redes">
+      <h3>🌐 Conecte-se</h3>
+      <div class="icones">
+        <a href="https://www.instagram.com/"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram"></a>
+        <a href="https://www.facebook.com/?locale=pt_BR"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook"></a>
+        <a href="https://www.facebook.com/?locale=pt_BR"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/twitter.svg" alt="Twitter"></a>
+        <a href="https://github.com/"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub"></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-baixo">
+    <p>© 2025 Biblioteca Digital CoG — Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+ // Menu responsivo
+const menuToggle = document.getElementById("menu-toggle");
+const nav = document.querySelector(".nav-links");
+
+menuToggle.addEventListener("click", () => {
+  nav.classList.toggle("active");
+  menuToggle.classList.toggle("open");
+});
+
+// Efeito de rolagem no header
+window.addEventListener("scroll", () => {
+  const header = document.getElementById("header");
+  if (window.scrollY > 50) {
+    header.classList.add("scrolled");
+  } else {
+    header.classList.remove("scrolled");
+  }
+}); 
+
+// Função executada ao carregar a página principal
+window.onload = function () {
+  atualizarInterface();
+};
+
+// Atualiza os botões e o nome do usuário conforme login
+function atualizarInterface() {
+  const usuario = localStorage.getItem("usuarioLogado");
+  const nomeSpan = document.getElementById("usuarioNome");
+  const btnLogin = document.getElementById("btnLogin");
+  const btnSair = document.getElementById("btnSair");
+
+  if (usuario) {
+    nomeSpan.textContent = `Olá, ${usuario}!`;
+    btnLogin.style.display = "none";
+    btnSair.style.display = "inline-block";
+  } else {
+    nomeSpan.textContent = "";
+    btnLogin.style.display = "inline-block";
+    btnSair.style.display = "none";
+  }
+}
+
+// Ir para a página de login
+function irParaLogin() {
+  window.location.href = "login.html";
+}
+
+// Função de login (executa no login.html)
+function fazerLogin() {
+  const usuario = document.getElementById("usuario").value;
+  const senha = document.getElementById("senha").value;
+
+  if (usuario && senha) {
+    localStorage.setItem("usuarioLogado", usuario);
+    alert("Login feito com sucesso!");
+    window.location.href = "index.html";
+  } else {
+    alert("Preencha usuário e senha!");
+  }
+}
+
+// Reservar livro
+function reservar(livro) {
+  const usuario = localStorage.getItem("usuarioLogado");
+  if (usuario) {
+    alert(`${usuario}, você reservou o livro "${livro}" com sucesso!`);
+  } else {
+    alert("Faça login para reservar livros.");
+    window.location.href = "login.html";
+  }
+}
+
+// Sair da conta
+function sair() {
+  localStorage.removeItem("usuarioLogado");
+  alert("Você saiu da conta.");
+  window.location.href = "bblioteca.html";
+}
+function LoginOuCadastro() {
+  localStorage.removeItem("usuarioLogado");
+  window.location.href = "login.html";
+}
+
+// ===== RESERVAS =====
+function reservar(livro) {
+  const usuario = localStorage.getItem("usuarioLogado");
+  if (!usuario) {
+    alert("Você precisa estar logado para reservar um livro!");
+    window.location.href = "bblioteca.html";
+  } else {
+    alert(`Livro '${livro}' reservado com sucesso por ${usuario}!`);
+  }
+}
+
+// ===== SAIR =====
+function sair() {
+  localStorage.removeItem("usuarioLogado");
+  alert("Você saiu da conta.");
+  window.location.href = "login.html";
+}
+
+// ===== VERIFICA LOGIN =====
+window.onload = function() {
+  const usuario = localStorage.getItem("usuarioLogado");
+  if (window.location.pathname.includes("index.html") && !usuario) {
+    window.location.href = "login.html";
+  }
+};
+const slides = document.querySelector('.slides');
+const imagens = document.querySelectorAll('.slides img');
+const btnAnterior = document.querySelector('.anterior');
+const btnProximo = document.querySelector('.proximo');
+
+let index = 0;
+
+// Função para mudar imagem
+function mostrarSlide(novoIndex) {
+  if (novoIndex < 0) index = imagens.length - 1;
+  else if (novoIndex >= imagens.length) index = 0;
+  else index = novoIndex;
+
+  slides.style.transform = `translateX(${-index * 100}%)`;
+}
+
+// Botões
+btnAnterior.addEventListener('click', () => mostrarSlide(index - 1));
+btnProximo.addEventListener('click', () => mostrarSlide(index + 1));
+
+// Troca automática a cada 5s
+setInterval(() => mostrarSlide(index + 1), 10000);
+
+// Efeito simples de animação ao rolar a página
+window.addEventListener('scroll', () => {
+  const cards = document.querySelectorAll('.card');
+  const scrollTop = window.scrollY + window.innerHeight * 0.9;
+
+  cards.forEach(card => {
+    if (card.offsetTop < scrollTop) {
+      card.classList.add('mostrar');
+    }
+  });
+});
+
+// Adiciona animação suave com CSS dinamicamente
+const style = document.createElement('style');
+style.innerHTML = `
+  .card {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+  }
+  .card.mostrar {
+    opacity: 1;
+    transform: translateY(0);
+  }
+`;
+document.head.appendChild(style);
+</script>
+
+</body>
+
+</html>

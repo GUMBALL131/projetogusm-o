@@ -1,0 +1,255 @@
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca Online Escolar</title>
+<style>
+ 
+   /* Estilo geral */
+    body {
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+      margin: 0;
+      background: linear-gradient(#3f0404, #ffdad1);
+    }
+     /* Caixa de login */
+    .caixa {
+      background: white;
+      width: 300px;
+      margin: 30px auto;
+      padding: 60px;
+      border-radius: 10px;
+      box-shadow: 10px 20px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .caixa input {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0 15px 0;
+      border: 1,5px solid #310000;
+      border-radius: 5px;
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    }
+
+    .caixa button {
+      width: 100%;
+      background-color: #310000;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    }
+
+    .caixa button:hover {
+      background-color: #310000;
+    }
+    footer {
+      background-color: #310000;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 260px;
+    }
+
+</style>
+
+<body>
+
+
+  <main>
+    <section class="caixa">
+      <h1>📘 Bibliotecas CoG</h1><br>
+      <h2>Login de Usuário</h2>
+      <label>Usuário:</label>
+      <input type="text" id="usuario" placeholder="Digite seu nome">
+      <label>Senha:</label>
+      <input type="password" id="senha" placeholder="Digite sua senha"><br>
+      <button onclick="fazerLogin()">Entrar</button><br>
+      <center><h4>Não possui uma conta? <a href="Cadastro.html">Cadastrar-se</a></h4></center>
+    
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Biblioteca Digital CoG — Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+  // Função executada ao carregar a página principal
+window.onload = function () {
+  atualizarInterface();
+};
+
+// Atualiza os botões e o nome do usuário conforme login
+function atualizarInterface() {
+  const usuario = localStorage.getItem("usuarioLogado");
+  const nomeSpan = document.getElementById("usuarioNome");
+  const btnLogin = document.getElementById("btnLogin");
+  const btnSair = document.getElementById("btnSair");
+
+  if (usuario) {
+    nomeSpan.textContent = `Olá, ${usuario}!`;
+    btnLogin.style.display = "none";
+    btnSair.style.display = "inline-block";
+  } else {
+    nomeSpan.textContent = "";
+    btnLogin.style.display = "inline-block";
+    btnSair.style.display = "none";
+  }
+}
+
+// Ir para a página de login
+function irParaLogin() {
+  window.location.href = "login.html";
+}
+
+// Função de login (executa no login.html)
+function fazerLogin() {
+  const usuario = document.getElementById("usuario").value;
+  const senha = document.getElementById("senha").value;
+  
+
+  if (usuario && senha) {
+    localStorage.setItem("usuarioLogado", usuario);
+    alert("Login feito com sucesso!");
+    window.location.href = "index.html";
+  } else {
+    alert("Preencha usuário e senha!");
+  }
+}
+
+// Reservar livro
+function reservar(livro) {
+  const usuario = localStorage.getItem("usuarioLogado");
+  if (usuario) {
+    alert(`${usuario}, você reservou o livro "${livro}" com sucesso!`);
+  } else {
+    alert("Faça login para reservar livros.");
+    window.location.href = "login.html";
+  }
+}
+
+// Sair da conta
+function sair() {
+  localStorage.removeItem("usuarioLogado");
+  alert("Você saiu da conta.");
+  window.location.href = "login.html";
+}
+    // ===== LOGIN =====
+function fazerLogin() {
+  const usuario = document.getElementById("usuario").value;
+  const senha = document.getElementById("senha").value;
+
+  if (usuario && senha) {
+    // Guarda o nome do usuário no armazenamento local
+    localStorage.setItem("usuarioLogado", usuario);
+    alert("Login feito com sucesso, " + usuario + "!");
+    // Redireciona para o site principal
+    window.location.href = "bblioteca.html";
+  } else {
+    alert("Preencha o usuário e a senha!");
+  }
+}
+
+/// ===== Atualiza a interface do site principal =====
+window.onload = function () {
+  if (document.title.includes("Biblioteca Online")) {
+    atualizarInterface();
+  }
+};
+
+function atualizarInterface() {
+  const usuario = localStorage.getItem("usuarioLogado");
+  const nomeSpan = document.getElementById("usuarioNome");
+  const btnLogin = document.getElementById("btnLogin");
+  const btnSair = document.getElementById("btnSair");
+
+  if (usuario) {
+    nomeSpan.textContent = `Olá, ${usuario}!`;
+    btnLogin.style.display = "none";
+    btnSair.style.display = "inline-block";
+  } else {
+    nomeSpan.textContent = "";
+    btnLogin.style.display = "inline-block";
+    btnSair.style.display = "none";
+  }
+}
+
+// ======= LOGIN =======
+function fazerLogin() {
+  const usuario = document.getElementById("usuario").value;
+  const senha = document.getElementById("senha").value;
+  const usuariosSalvos = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+  const encontrado = usuariosSalvos.find(
+    (u) => u.nome === usuario && u.senha === senha
+  );
+
+  if (encontrado) {
+    localStorage.setItem("usuarioLogado", usuario);
+    alert("Login feito com sucesso!");
+    window.location.href = "bblioteca.html";
+  } else {
+    alert("Usuário ou senha incorretos!");
+  }
+}
+
+// ======= CADASTRO =======
+function cadastrar() {
+  const novoUsuario = document.getElementById("novoUsuario").value;
+  const novaSenha = document.getElementById("novaSenha").value;
+
+  if (novoUsuario && novaSenha) {
+    const usuariosSalvos = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+    const jaExiste = usuariosSalvos.some((u) => u.nome === novoUsuario);
+    if (jaExiste) {
+      alert("Esse usuário já existe! Escolha outro nome.");
+      return;
+    }
+
+    usuariosSalvos.push({ nome: novoUsuario, senha: novaSenha });
+    localStorage.setItem("usuarios", JSON.stringify(usuariosSalvos));
+
+    alert("Cadastro realizado com sucesso!");
+    window.location.href = "login.html";
+  } else {
+    alert("Preencha todos os campos!");
+  }
+}
+
+// ======= RESERVA DE LIVRO =======
+function reservar(livro) {
+  const usuario = localStorage.getItem("usuarioLogado");
+  if (usuario) {
+    alert(`${usuario}, você reservou o livro "${livro}" com sucesso!`);
+  } else {
+    alert("Faça login para reservar livros.");
+    window.location.href = "login.html";
+  }
+}
+
+// ======= SAIR DA CONTA =======
+function sair() {
+  localStorage.removeItem("usuarioLogado");
+  alert("Você saiu da conta.");
+  window.location.href = "login.html";
+}
+
+// ======= NAVEGAÇÃO ENTRE PÁGINAS =======
+function irParaLogin() {
+  window.location.href = "login.html";
+}
+
+function irParaCadastro() {
+  window.location.href = "Cadastro.html";
+}
+
+function irParaHome() {
+  window.location.href = "bblioteca.html";
+}
+  </script>
+</body>
+</html>
